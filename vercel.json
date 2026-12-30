@@ -1,0 +1,72 @@
+{
+  "routes": [
+    {
+      "src": "^/aweme/v1/commit/item/digg(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/comment/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/discover/search(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/general/search(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/search/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/music/search(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/challenge/search(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/aweme/v1/feed(.*)",
+      "dest": "/aweme/v1/feed/index.html"
+    },
+    {
+      "src": "^/aweme/v1/aweme/post(.*)",
+      "dest": "/aweme/v1/aweme/post/index.html"
+    },
+    {
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/aweme/(.*)",
+      "dest": "/aweme/$1"
+    },
+    {
+      "src": "^/rest/v2/feeds/(.*)",
+      "dest": "/rest/v2/feeds/$1"
+    },
+    {
+      "src": "^/rest/v2/music/(.*)",
+      "dest": "/rest/v2/music/$1"
+    },
+    {
+      "src": "^/icons/(.*)",
+      "dest": "/icons/$1"
+    },
+    {
+      "src": "^/avatars/(.*)",
+      "dest": "/avatars/$1"
+    },
+    {
+      "src": "^/covers/(.*)",
+      "dest": "/covers/$1"
+    },
+    {
+      "src": "^/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
