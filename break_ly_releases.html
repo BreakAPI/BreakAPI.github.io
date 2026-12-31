@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>break.ly — Releases</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1f2328;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .banner-font {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: 0.12em;
+            font-weight: 800;
+        }
+        .banner-img-anim {
+            animation: bannerBreath 5s ease-in-out infinite;
+        }
+        @keyframes bannerBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
+        }
+        .glitch-wrapper { position: relative; display: inline-block; }
+        .glitch-text {
+            position: relative;
+            color: #e5e5e5;
+            animation: pulseGlow 3.2s ease-in-out infinite;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: transparent;
+            pointer-events: none;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 rgba(254, 44, 85, 0.85);
+            animation: glitch-slice-1 3.4s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 2px 0 rgba(37, 244, 238, 0.85);
+            animation: glitch-slice-2 2.8s infinite linear alternate-reverse;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.92; text-shadow: 0 0 10px rgba(255, 255, 255, 0.15); }
+            50% { opacity: 1; text-shadow: 0 0 22px rgba(255, 255, 255, 0.45); }
+        }
+        @keyframes glitch-slice-1 {
+            0%, 91% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+            92% { clip-path: inset(15% 0 60% 0); transform: translate(-3px, 1px); }
+            94% { clip-path: inset(70% 0 10% 0); transform: translate(3px, -1px); }
+            96% { clip-path: inset(38% 0 38% 0); transform: translate(-2px, 0); }
+            100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+        }
+        @keyframes glitch-slice-2 {
+            0%, 88% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+            89% { clip-path: inset(56% 0 18% 0); transform: translate(3px, 1px); }
+            91% { clip-path: inset(10% 0 70% 0); transform: translate(-3px, -1px); }
+            93% { clip-path: inset(30% 0 44% 0); transform: translate(2px, 0); }
+            100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#1f2328] antialiased selection:bg-[#0f172a] selection:text-white">
+    <header class="w-full bg-black flex flex-col items-center justify-center py-12 sm:py-16 px-4 gap-6">
+        <a href="releases.html" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center group focus:outline-none">
+            <div class="glitch-wrapper transition-transform duration-150 group-hover:scale-[1.03]">
+                <h1 class="glitch-text banner-font text-2xl sm:text-4xl md:text-5xl uppercase select-none text-center cursor-pointer" data-text="J.O.I.N. U.S. N.O.W">
+                    J.O.I.N. U.S. N.O.W
+                </h1>
+            </div>
+        </a>
+
+        <div class="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div id="banner-2-container" class="w-full overflow-hidden rounded-lg border border-white/10 bg-zinc-950 hidden">
+                <img src="banner_2.jpg" alt="#2017 banner" class="w-full h-44 sm:h-52 object-cover banner-img-anim"
+                     onload="handleBannerLoad('banner-2-container', true)"
+                     onerror="handleBannerLoad('banner-2-container', false)" />
+            </div>
+            <div id="banner-3-container" class="w-full overflow-hidden rounded-lg border border-white/10 bg-white hidden">
+                <img src="banner_3.jpg" alt="NumbBreak Rules" class="w-full h-44 sm:h-52 object-contain banner-img-anim"
+                     onload="handleBannerLoad('banner-3-container', true)"
+                     onerror="handleBannerLoad('banner-3-container', false)" />
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full flex-grow bg-white text-[#1f2328]">
+        <div class="max-w-[820px] mx-auto px-6 sm:px-10 py-12 sm:py-16 text-left">
+            <div class="pb-7 mb-9 border-b border-[#eaecef]">
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] mb-3 leading-tight">break.ly — Releases</h1>
+                <p class="text-base sm:text-[17px] text-[#4b5563] leading-relaxed">Legacy musical.ly &amp; TikTok (including musical.ly) revival client powered by BreakAPI.</p>
+            </div>
+
+            <section class="mb-10">
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#0f172a] pb-2.5 mb-5 border-b border-[#eaecef]">Supported Versions</h2>
+                <div class="mb-6">
+                    <h3 class="text-[15px] font-semibold text-[#0f172a] uppercase tracking-wider mb-2.5">musical.ly</h3>
+                    <ul class="list-disc pl-6 space-y-2.5 text-[#1f2328] text-[15px] leading-relaxed">
+                        <li><code class="font-mono-code text-[12.5px] font-semibold bg-[#eff6ff] text-[#1d4ed8] px-2 py-0.5 rounded-full border border-[#bfdbfe] mr-1">v7.5.0</code> — Classic musical.ly experience with custom backend API support.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-[15px] font-semibold text-[#0f172a] uppercase tracking-wider mb-2.5">TikTok (including musical.ly)</h3>
+                    <ul class="list-disc pl-6 space-y-2.5 text-[#1f2328] text-[15px] leading-relaxed">
+                        <li><code class="font-mono-code text-[12.5px] font-semibold bg-[#eff6ff] text-[#1d4ed8] px-2 py-0.5 rounded-full border border-[#bfdbfe] mr-1">v8.0.0</code> — Early TikTok / musical.ly merged build.</li>
+                        <li><code class="font-mono-code text-[12.5px] font-semibold bg-[#eff6ff] text-[#1d4ed8] px-2 py-0.5 rounded-full border border-[#bfdbfe] mr-1">v8.8.0</code> — Updated legacy build with improved feed &amp; UI compatibility.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="mb-10">
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#0f172a] pb-2.5 mb-5 border-b border-[#eaecef]">Features</h2>
+                <ul class="list-disc pl-6 space-y-2.5 text-[#1f2328] text-[15px] leading-relaxed">
+                    <li>Working video feed &amp; profiles</li>
+                    <li>Comments &amp; likes (taps)</li>
+                    <li>Share menu support</li>
+                    <li>Login <code class="font-mono-code text-[11px] font-semibold bg-[#fff8c5] text-[#9a6700] px-2 py-0.5 rounded-full border border-[#e5c76b] ml-1.5 uppercase tracking-wide">WIP</code></li>
+                    <li>Custom playlists &amp; sounds integration <code class="font-mono-code text-[11px] font-semibold bg-[#fff8c5] text-[#9a6700] px-2 py-0.5 rounded-full border border-[#e5c76b] ml-1.5 uppercase tracking-wide">WIP</code></li>
+                </ul>
+            </section>
+
+            <footer class="pt-6 border-t border-[#eaecef] text-left">
+                <p class="text-sm font-bold text-[#0f172a]">Copyright © 2026 NumbBreak</p>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        function handleBannerLoad(containerId, success) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            if (success) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
