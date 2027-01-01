@@ -1,0 +1,154 @@
+[
+  {
+    "id": "popular",
+    "id_str": "popular",
+    "name": "Popularne",
+    "title": "Popularne",
+    "desc": "Wszystkie dźwięki testowe",
+    "cover": {
+      "uri": "covers/cover_chill.jpg",
+      "url_list": [
+        "/covers/cover_chill.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_poland_hot_50.png",
+      "url_list": [
+        "/icons/icon_poland_hot_50.png"
+      ]
+    }
+  },
+  {
+    "id": 1,
+    "id_str": "1",
+    "name": "Moja Muzyka",
+    "title": "Moja Muzyka",
+    "desc": "Najpopularniejsze hity Pop",
+    "cover": {
+      "uri": "https://breakapi.github.io/banner.jpg",
+      "url_list": [
+        "https://breakapi.github.io/banner.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_polskie_hity.png",
+      "url_list": [
+        "/icons/icon_polskie_hity.png"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "id_str": "2",
+    "name": "Hip-Hop",
+    "title": "Hip-Hop",
+    "desc": "Najlepszy Hip-Hop i rap",
+    "cover": {
+      "uri": "covers/playlist_hiphop.jpg",
+      "url_list": [
+        "/covers/playlist_hiphop.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_polski_hiphop.png",
+      "url_list": [
+        "/icons/icon_polski_hiphop.png"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "id_str": "3",
+    "name": "Rock",
+    "title": "Rock",
+    "desc": "Klasyczny i nowoczesny Rock",
+    "cover": {
+      "uri": "covers/playlist_rock.jpg",
+      "url_list": [
+        "/covers/playlist_rock.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_poland_hot_50.png",
+      "url_list": [
+        "/icons/icon_poland_hot_50.png"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "id_str": "4",
+    "name": "Klassik",
+    "title": "Klassik",
+    "desc": "Muzyka klasyczna i spokojna",
+    "cover": {
+      "uri": "covers/playlist_klassik.jpg",
+      "url_list": [
+        "/covers/playlist_klassik.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_2017.png",
+      "url_list": [
+        "/icons/icon_2017.png"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "id_str": "5",
+    "name": "Techno",
+    "title": "Techno",
+    "desc": "Mocne brzmienia Techno",
+    "cover": {
+      "uri": "covers/playlist_techno.jpg",
+      "url_list": [
+        "/covers/playlist_techno.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_electronic.png",
+      "url_list": [
+        "/icons/icon_electronic.png"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "id_str": "6",
+    "name": "R&B",
+    "title": "R&B",
+    "desc": "Klimatyczne R&B i soul",
+    "cover": {
+      "uri": "covers/playlist_rb.jpg",
+      "url_list": [
+        "/covers/playlist_rb.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_new_music.png",
+      "url_list": [
+        "/icons/icon_new_music.png"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "id_str": "7",
+    "name": "Jazz",
+    "title": "Jazz",
+    "desc": "Jazz i instrumentalne brzmienia",
+    "cover": {
+      "uri": "covers/playlist_jazz.jpg",
+      "url_list": [
+        "/covers/playlist_jazz.jpg"
+      ]
+    },
+    "icon": {
+      "uri": "icons/icon_speed_up.png",
+      "url_list": [
+        "/icons/icon_speed_up.png"
+      ]
+    }
+  }
+]
