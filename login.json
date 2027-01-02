@@ -1,0 +1,96 @@
+{
+  "status_code": 0,
+  "message": "success",
+  "error_code": 0,
+  "data": {
+    "user_id": 50001,
+    "user_id_str": "50001",
+    "uid": "50001",
+    "name": "NumbBreak",
+    "nickname": "NumbBreak",
+    "screen_name": "NumbBreak",
+    "unique_id": "numbbreak",
+    "session_key": "dummysessionkey1234567890",
+    "token": "dummysessionkey1234567890",
+    "avatar_url": "https://breakapi.github.io/backgroundbutton.jpg",
+    "user_verified": false,
+    "is_blocked": 0,
+    "nick_name": "NumbBreak",
+    "nickName": "NumbBreak",
+    "handle": "numbbreak",
+    "userName": "numbbreak",
+    "following_count": 15,
+    "follower_count": 21000,
+    "fans_count": 21000,
+    "followerCount": 21000,
+    "followingCount": 15,
+    "verified": true,
+    "is_verified": true,
+    "custom_verify": "Verified User",
+    "enterprise_verify_reason": "NumbBreak Official",
+    "verify_info": "NumbBreak Official",
+    "verification_type": 1,
+    "crown_verify": 1,
+    "has_crown": true,
+    "signature": "NumbBreak!’s main account! Give it a follow. :)\nLive with passion, live break.ly",
+    "bio": "NumbBreak!’s main account! Give it a follow. :)\nLive with passion, live break.ly"
+  },
+  "user": {
+    "uid": "100001",
+    "user_id": 50001,
+    "nickname": "NumbBreak",
+    "unique_id": "numbbreak",
+    "session_key": "dummysessionkey1234567890",
+    "signature": "NumbBreak!’s main account! Give it a follow. :)\nLive with passion, live break.ly",
+    "avatar_thumb": {
+      "uri": "https://breakapi.github.io/avatars/avatar_1.jpg",
+      "url_list": [
+        "https://breakapi.github.io/avatars/avatar_1.jpg"
+      ]
+    },
+    "avatar_medium": {
+      "uri": "https://breakapi.github.io/avatars/avatar_1.jpg",
+      "url_list": [
+        "https://breakapi.github.io/avatars/avatar_1.jpg"
+      ]
+    },
+    "avatar_larger": {
+      "uri": "https://breakapi.github.io/avatars/avatar_1.jpg",
+      "url_list": [
+        "https://breakapi.github.io/avatars/avatar_1.jpg"
+      ]
+    },
+    "avatar_168x168": {
+      "uri": "https://breakapi.github.io/avatars/avatar_1.jpg",
+      "url_list": [
+        "https://breakapi.github.io/avatars/avatar_1.jpg"
+      ]
+    },
+    "avatar_300x300": {
+      "uri": "https://breakapi.github.io/avatars/avatar_1.jpg",
+      "url_list": [
+        "https://breakapi.github.io/avatars/avatar_1.jpg"
+      ]
+    },
+    "nick_name": "NumbBreak",
+    "nickName": "NumbBreak",
+    "name": "NumbBreak",
+    "screen_name": "NumbBreak",
+    "handle": "numbbreak",
+    "userName": "numbbreak",
+    "following_count": 15,
+    "follower_count": 21000,
+    "fans_count": 21000,
+    "followerCount": 21000,
+    "followingCount": 15,
+    "verified": true,
+    "is_verified": true,
+    "custom_verify": "Verified User",
+    "enterprise_verify_reason": "NumbBreak Official",
+    "verify_info": "NumbBreak Official",
+    "verification_type": 1,
+    "crown_verify": 1,
+    "has_crown": true,
+    "bio": "NumbBreak!’s main account! Give it a follow. :)\nLive with passion, live break.ly"
+  }
+}
