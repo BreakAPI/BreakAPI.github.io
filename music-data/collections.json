@@ -1,0 +1,254 @@
+[
+  {
+    "id": 1,
+    "id_str": "1",
+    "name": "Hits",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/hits.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/hits.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/hits.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/hits.png"
+      ]
+    },
+    "slug": "hits",
+    "music_count": 9,
+    "count": 9,
+    "title": "Hits"
+  },
+  {
+    "id": 2,
+    "id_str": "2",
+    "name": "POP",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/pop.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/pop.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/pop.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/pop.png"
+      ]
+    },
+    "slug": "pop",
+    "music_count": 7,
+    "count": 7,
+    "title": "POP"
+  },
+  {
+    "id": 3,
+    "id_str": "3",
+    "name": "Trending",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/trending.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/trending.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/trending.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/trending.png"
+      ]
+    },
+    "slug": "trending",
+    "music_count": 2,
+    "count": 2,
+    "title": "Trending"
+  },
+  {
+    "id": 4,
+    "id_str": "4",
+    "name": "Hip Hop",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/hiphop.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/hiphop.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/hiphop.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/hiphop.png"
+      ]
+    },
+    "slug": "hip-hop",
+    "music_count": 0,
+    "count": 0,
+    "title": "Hip Hop"
+  },
+  {
+    "id": 5,
+    "id_str": "5",
+    "name": "Komedie",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/comedy.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/comedy.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/comedy.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/comedy.png"
+      ]
+    },
+    "slug": "komedie",
+    "music_count": 0,
+    "count": 0,
+    "title": "Komedie"
+  },
+  {
+    "id": 6,
+    "id_str": "6",
+    "name": "#Challenge",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/challenge.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/challenge.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/challenge.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/challenge.png"
+      ]
+    },
+    "slug": "challenge",
+    "music_count": 4,
+    "count": 4,
+    "title": "#Challenge"
+  },
+  {
+    "id": 7,
+    "id_str": "7",
+    "name": "Dance",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/dance.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/dance.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/dance.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/dance.png"
+      ]
+    },
+    "slug": "dance",
+    "music_count": 8,
+    "count": 8,
+    "title": "Dance"
+  },
+  {
+    "id": 8,
+    "id_str": "8",
+    "name": "Lip-sync",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/lipsync.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/lipsync.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/lipsync.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/lipsync.png"
+      ]
+    },
+    "slug": "lip-sync",
+    "music_count": 8,
+    "count": 8,
+    "title": "Lip-sync"
+  },
+  {
+    "id": 9,
+    "id_str": "9",
+    "name": "Rock",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/rock.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/rock.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/rock.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/rock.png"
+      ]
+    },
+    "slug": "rock",
+    "music_count": 0,
+    "count": 0,
+    "title": "Rock"
+  },
+  {
+    "id": 10,
+    "id_str": "10",
+    "name": "R&B",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/rnb.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/rnb.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/rnb.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/rnb.png"
+      ]
+    },
+    "slug": "rb",
+    "music_count": 2,
+    "count": 2,
+    "title": "R&B"
+  },
+  {
+    "id": 11,
+    "id_str": "11",
+    "name": "K-pop",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/kpop.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/kpop.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/kpop.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/kpop.png"
+      ]
+    },
+    "slug": "k-pop",
+    "music_count": 0,
+    "count": 0,
+    "title": "K-pop"
+  },
+  {
+    "id": 12,
+    "id_str": "12",
+    "name": "Klasyka",
+    "cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/classical.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/classical.png"
+      ]
+    },
+    "aweme_cover": {
+      "uri": "https://breakapi.github.io/music-icons/retro/classical.png",
+      "url_list": [
+        "https://breakapi.github.io/music-icons/retro/classical.png"
+      ]
+    },
+    "slug": "klasyka",
+    "music_count": 0,
+    "count": 0,
+    "title": "Klasyka"
+  }
+]
