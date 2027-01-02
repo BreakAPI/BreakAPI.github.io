@@ -133,6 +133,25 @@ const server=http.createServer(async(req,res)=>{
   const ip=req.socket.remoteAddress;
   if(!['GET','HEAD'].includes(method)&&req.headers.origin&&req.headers.origin!==ORIGIN)fail(403,'Nieprawidłowe źródło żądania');
   if(p==='/health')return ok(res,{database:'ok'});
+  // The legacy client validates a YYYY-MM-DD birthday via this GET endpoint.
+  // This private beta is for adults only; never grant eligibility on invalid/future dates.
+  if(p==='/aweme/v1/register/verification/age'){
+   if(method!=='GET')fail(405,'Użyj GET');
+   limit('age-check:'+ip,60,15*60000);
+   const v=String(q.birthday||''),match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+   let eligible=false;
+   if(match){
+    const y=Number(match[1]),m=Number(match[2]),d=Number(match[3]);
+    const date=new Date(Date.UTC(y,m-1,d)),today=new Date();
+    if(y>=1900&&date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d&&date<=today){
+     let years=today.getUTCFullYear()-y;
+     if(today.getUTCMonth()<m-1||(today.getUTCMonth()===m-1&&today.getUTCDate()<d))years--;
+     eligible=years>=18;
+    }
+   }
+   return ok(res,{is_eligible:eligible});
+  }
+
   if(reg.has(p)||log.has(p)){
    if(method!=='POST')fail(405,'Użyj POST');
    limit('login:'+ip,25,15*60000);
