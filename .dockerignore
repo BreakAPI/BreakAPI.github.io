@@ -1,0 +1,6 @@
+breakapi-data
+.git
+.env
+node_modules
+*.zip
+*.apk
