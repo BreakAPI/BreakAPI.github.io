@@ -32,11 +32,27 @@ const ok=(res,data={})=>json(res,{status_code:0,status_msg:'ok',code:0,success:t
 const error=(res,status,msg)=>json(res,{status_code:status,error_code:status,code:status,status_msg:msg,message:'error',description:msg,success:false},status);
 const rates=new Map();
 function limit(key,max,interval){const t=now();if(rates.size>10000){for(const [k,v] of rates)if(v.until<t)rates.delete(k);if(rates.size>10000)fail(429,'Spróbuj później');}let r=rates.get(key);if(!r||r.until<=t)r={until:t+interval,n:0};r.n++;rates.set(key,r);if(r.n>max)fail(429,'Spróbuj później');}
+function sessionHeaders(token,maxAge){
+ const domain=new URL(ORIGIN).hostname;
+ const attrs='; Path=/; HttpOnly; SameSite=Lax; Max-Age='+maxAge+(ORIGIN.startsWith('https:')?'; Secure; Domain='+domain:'');
+ const values=['sessionid='+token+attrs,'tt_sessionid='+token+attrs];
+ return {'Set-Cookie':values,'X-SS-Set-Cookie':values};
+}
 function auth(req,required=true){
- const h=String(req.headers.authorization||''), cookie=String(req.headers.cookie||'').match(/(?:^|;\s*)sessionid=([a-f0-9]{64})(?:;|$)/i);
- const token=h.match(/^Bearer ([a-f0-9]{64})$/i)?.[1]||req.headers['x-tt-token']||req.headers.token||cookie?.[1];
- const u=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token)?get('SELECT users.* FROM users JOIN sessions ON sessions.uid=users.id WHERE sessions.hash=? AND sessions.expires>?',hash(token),now()):null;
- if(!u&&required)fail(401,'Zaloguj się');return {u,token};
+ const h=String(req.headers.authorization||''), values=[];
+ const bearer=h.match(/^Bearer ([a-f0-9]{64})$/i)?.[1];
+ if(bearer)values.push(bearer);
+ for(const k of ['x-tt-token','token'])if(typeof req.headers[k]==='string')values.push(req.headers[k]);
+ for(const k of ['cookie','x-ss-cookie']){
+  const raw=String(req.headers[k]||'');
+  for(const match of raw.matchAll(/(?:^|[;,]\s*)(?:sessionid|tt_sessionid)=([a-f0-9]{64})(?=[;,]|$)/gi))values.push(match[1]);
+ }
+ for(const token of new Set(values)){
+  if(!/^[a-f0-9]{64}$/.test(token))continue;
+  const u=get('SELECT users.* FROM users JOIN sessions ON sessions.uid=users.id WHERE sessions.hash=? AND sessions.expires>?',hash(token),now());
+  if(u)return {u,token};
+ }
+ if(required)fail(401,'Zaloguj się');return {u:null,token:null};
 }
 async function body(req,max=64*1024){
  const len=Number(req.headers['content-length']||0);if(len>max)fail(413,'Za duży plik');
@@ -61,8 +77,8 @@ async function pwHash(p,salt=crypto.randomBytes(16).toString('hex')){return salt
 async function pwCheck(p,saved){const [salt,d]=saved.split(':');const a=Buffer.from((await pwHash(p,salt)).split(':')[1],'hex'),b=Buffer.from(d,'hex');return a.length===b.length&&crypto.timingSafeEqual(a,b);}
 function loginResponse(res,u,isNew){
  const token=crypto.randomBytes(32).toString('hex');sql('DELETE FROM sessions WHERE expires<?',now());sql('INSERT INTO sessions VALUES(?,?,?)',hash(token),u.id,now()+30*86400000);
- const user=profile(u),data={...user,mobile:'',error_code:0,session_key:token,token,new_user:isNew?1:0};
- res.setHeader('Set-Cookie','sessionid='+token+'; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000'+(ORIGIN.startsWith('https:')?'; Secure':''));
+ const user=profile(u),data={...user,mobile:'',connects:[],description:u.bio,user_verified:false,error_code:0,session_key:token,token,new_user:isNew?1:0};
+ for(const [name,value] of Object.entries(sessionHeaders(token,2592000)))res.setHeader(name,value);
  res.setHeader('token',token);res.setHeader('x-tt-token',token);
  ok(res,{message:'success',error_code:0,token,data,user,result:{token,sessionId:token,session_key:token,user,userInfo:user,isNewUser:isNew}});
 }
@@ -166,7 +182,10 @@ const server=http.createServer(async(req,res)=>{
   const ip=req.socket.remoteAddress;
   if(!['GET','HEAD'].includes(method)&&req.headers.origin&&req.headers.origin!==ORIGIN)fail(403,'Nieprawidłowe źródło żądania');
   if(p==='/signup'&&method==='GET')return signupPage(req,res);
-  if(p==='/health')return ok(res,{database:'ok'});
+  if(p==='/health')return ok(res,{database:'ok',session_protocol:'legacy-cookie-v2'});
+  if(p==='/aweme/v1/user'||p==='/passport/user/login'){
+   res.once('finish',()=>console.info('Session diagnostic',method,p,res.statusCode,'cookie='+Boolean(req.headers.cookie),'ssCookie='+Boolean(req.headers['x-ss-cookie']),'authHeader='+Boolean(req.headers.authorization||req.headers['x-tt-token']||req.headers.token)));
+  }
   // The legacy client validates a YYYY-MM-DD birthday via this GET endpoint.
   // This private beta is for adults only; never grant eligibility on invalid/future dates.
   if(p==='/aweme/v1/register/verification/age'){
@@ -209,7 +228,7 @@ const server=http.createServer(async(req,res)=>{
   if(['/account/logout','/passport/user/logout','/passport/logout'].includes(p)){
    if(method!=='POST')fail(405,'Użyj POST');
    const {token}=auth(req);sql('DELETE FROM sessions WHERE hash=?',hash(token));
-   res.setHeader('Set-Cookie','sessionid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0'+(ORIGIN.startsWith('https:')?'; Secure':''));return ok(res);
+   for(const [name,value] of Object.entries(sessionHeaders('',0)))res.setHeader(name,value);return ok(res);
   }
   if(['/account/me','/aweme/v1/user/profile/self','/2/user/info'].includes(p)){
    const {u}=auth(req);return ok(res,{user:profile(u),data:profile(u)});
