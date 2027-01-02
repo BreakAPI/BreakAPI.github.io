@@ -127,18 +127,8 @@ function stream(req,res,f){
  const headers={'Content-Type':type,'Accept-Ranges':'bytes','Content-Length':end-start+1,'X-Content-Type-Options':'nosniff'};if(status===206)headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
  res.writeHead(status,headers);if(req.method==='HEAD')return res.end();fs.createReadStream(f,{start,end}).pipe(res);
 }
-const server=http.createServer(async(req,res)=>{
- try{
-  const url=new URL(req.url,'http://localhost'), p=url.pathname.replace(/\/+$/,'')||'/', q=Object.fromEntries(url.searchParams), method=req.method;
-  const ip=req.socket.remoteAddress;
-  if(!['GET','HEAD'].includes(method)&&req.headers.origin&&req.headers.origin!==ORIGIN)fail(403,'Nieprawidłowe źródło żądania');
-  if(p==='/health')return ok(res,{database:'ok'});
-  // The legacy client validates a YYYY-MM-DD birthday via this GET endpoint.
-  // This private beta is for adults only; never grant eligibility on invalid/future dates.
-  if(p==='/aweme/v1/register/verification/age'){
-   if(method!=='GET')fail(405,'Użyj GET');
-   limit('age-check:'+ip,60,15*60000);
-   const v=String(q.birthday||''),match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+function isAdult(birth){
+   const v=String(birth||''),match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
    let eligible=false;
    if(match){
     const y=Number(match[1]),m=Number(match[2]),d=Number(match[3]);
@@ -149,6 +139,40 @@ const server=http.createServer(async(req,res)=>{
      eligible=years>=18;
     }
    }
+   return eligible;
+}
+function signupPage(req,res){
+ const nonce=crypto.randomBytes(18).toString('base64');
+ const html=`<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Konto Break.ly</title>
+<style nonce="${nonce}">*{box-sizing:border-box}body{margin:0;background:#f4f4f7;color:#232334;font:16px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{background:white;border:1px solid #e3e3ed;border-radius:20px;padding:24px;width:min(100%,420px);box-shadow:0 12px 40px #20203e10}.brand{font-size:27px;font-weight:850;letter-spacing:-1px;color:#4344a5;margin:0 0 16px}h1{font-size:24px;margin:0 0 12px}p{line-height:1.45;color:#56566b}label{display:block;font-size:14px;font-weight:650;margin-top:14px}input{width:100%;margin-top:5px;border:1px solid #c9c9d6;border-radius:9px;padding:12px;background:#fff;color:#222;font:inherit}button{width:100%;border:0;border-radius:9px;padding:13px;font:inherit;font-weight:700;cursor:pointer;background:#4344a5;color:white;margin-top:20px}button:disabled{opacity:.6}button.secondary{margin-top:10px;background:#efeff7;color:#34347c}#status{overflow-wrap:anywhere;min-height:1.3em}small{display:block;line-height:1.5;color:#67677b;margin-top:16px}[hidden]{display:none!important}</style></head>
+<body><main><p class="brand">Break.ly</p><h1 id="heading">Utwórz konto</h1><p id="intro">Konto na Twoim serwerze BreakAPI. Nie używaj hasła do Gmaila ani innych serwisów.</p>
+<form id="form" autocomplete="on">
+<div id="newFields"><label for="username">Nazwa użytkownika</label><input id="username" autocomplete="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9_.]{3,30}" required>
+<label for="birthday">Data urodzenia</label><input required id="birthday" type="date" autocomplete="bday" min="1900-01-01"></div>
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="password">Hasło Break.ly</label><input id="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+<button id="submit" type="submit">Utwórz konto</button></form>
+<p id="status" role="status" aria-live="polite"></p><button id="switch" type="button" class="secondary">Mam już konto – zaloguj się</button><small>Wersja testowa 18+. E-mail nie jest weryfikowany; nie ma wysyłania kodów ani odzyskiwania hasła przez pocztę.</small>
+</main><script nonce="${nonce}">const $=id=>document.getElementById(id);let login=false,busy=false;
+$('switch').onclick=()=>{if(busy)return;login=!login;$('newFields').hidden=login;$('username').required=!login;$('birthday').required=!login;$('password').autocomplete=login?'current-password':'new-password';$('heading').textContent=login?'Zaloguj się':'Utwórz konto';$('submit').textContent=$('heading').textContent;$('switch').textContent=login?'Nie mam konta – zarejestruj się':'Mam już konto – zaloguj się';$('status').textContent='';};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('submit').disabled=true;$('status').textContent='Proszę czekać…';try{const data={email:$('email').value,password:$('password').value};if(!login){data.username=$('username').value;data.birthday=$('birthday').value;}const r=await fetch(login?'/account/login':'/account/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'same-origin'});const j=await r.json();if(!r.ok||!j.success)throw Error(j.status_msg||'Nie udało się');$('password').value='';$('status').textContent=(login?'Zalogowano: ':'Utworzono konto: ')+'@'+j.user.unique_id+'. Możesz wrócić do Break.ly i spróbować się zalogować.';}catch(err){$('status').textContent=err.message;}finally{busy=false;$('submit').disabled=false;}};
+</script></body></html>`;
+ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(html);
+}
+
+const server=http.createServer(async(req,res)=>{
+ try{
+  const url=new URL(req.url,'http://localhost'), p=url.pathname.replace(/\/+$/,'')||'/', q=Object.fromEntries(url.searchParams), method=req.method;
+  const ip=req.socket.remoteAddress;
+  if(!['GET','HEAD'].includes(method)&&req.headers.origin&&req.headers.origin!==ORIGIN)fail(403,'Nieprawidłowe źródło żądania');
+  if(p==='/signup'&&method==='GET')return signupPage(req,res);
+  if(p==='/health')return ok(res,{database:'ok'});
+  // The legacy client validates a YYYY-MM-DD birthday via this GET endpoint.
+  // This private beta is for adults only; never grant eligibility on invalid/future dates.
+  if(p==='/aweme/v1/register/verification/age'){
+   if(method!=='GET')fail(405,'Użyj GET');
+   limit('age-check:'+ip,60,15*60000);
+   const eligible=isAdult(q.birthday);
    return ok(res,{is_eligible:eligible});
   }
 
@@ -164,11 +188,14 @@ const server=http.createServer(async(req,res)=>{
   if(reg.has(p)||log.has(p)){
    if(method!=='POST')fail(405,'Użyj POST');
    limit('login:'+ip,25,15*60000);
+   if('password' in q)fail(400,'Hasło musi być przesłane w treści żądania');
    const b=await body(req),c=creds(b);
    if(reg.has(p)){
+    limit('signup:'+ip,5,3600000);
+    if(!isAdult(b.birthday))fail(400,'Podaj prawidłową datę urodzenia (18+)');
     const email=c.email||(/@/.test(c.name)?c.name:'');
     const username=String(b.unique_id||b.handle||(!c.name.includes('@')?c.name:'user_'+crypto.randomBytes(5).toString('hex'))).toLowerCase();
-    if(!/^[a-z0-9_.]{3,30}$/.test(username)||c.password.length<8||c.password.length>128||email.length>254||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Nazwa: 3–30 znaków, hasło: 8–128 znaków');
+    if(!/^[a-z0-9_.]{3,30}$/.test(username)||c.password.length<8||c.password.length>128||!email||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Nazwa: 3–30 znaków, hasło: 8–128 znaków');
     const password=await pwHash(c.password),uid=id();
     try{sql('INSERT INTO users(id,username,email,password,nickname) VALUES(?,?,?,?,?)',uid,username,email||null,password,clean(b.nickname,50)||username);}catch(e){if(String(e.message).includes('UNIQUE'))fail(409,'Konto już istnieje');throw e;}
     return loginResponse(res,get('SELECT * FROM users WHERE id=?',uid),true);
