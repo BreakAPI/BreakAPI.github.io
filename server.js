@@ -61,12 +61,12 @@ async function pwHash(p,salt=crypto.randomBytes(16).toString('hex')){return salt
 async function pwCheck(p,saved){const [salt,d]=saved.split(':');const a=Buffer.from((await pwHash(p,salt)).split(':')[1],'hex'),b=Buffer.from(d,'hex');return a.length===b.length&&crypto.timingSafeEqual(a,b);}
 function loginResponse(res,u,isNew){
  const token=crypto.randomBytes(32).toString('hex');sql('DELETE FROM sessions WHERE expires<?',now());sql('INSERT INTO sessions VALUES(?,?,?)',hash(token),u.id,now()+30*86400000);
- const user=profile(u),data={...user,session_key:token,token,new_user:isNew?1:0};
+ const user=profile(u),data={...user,mobile:'',error_code:0,session_key:token,token,new_user:isNew?1:0};
  res.setHeader('Set-Cookie','sessionid='+token+'; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000'+(ORIGIN.startsWith('https:')?'; Secure':''));
  res.setHeader('token',token);res.setHeader('x-tt-token',token);
  ok(res,{message:'success',error_code:0,token,data,user,result:{token,sessionId:token,session_key:token,user,userInfo:user,isNewUser:isNew}});
 }
-function decode(v,b){if(String(b.mix_mode)==='1'){if(!/^(?:[a-f0-9]{2})+$/i.test(v))fail(400,'Nieprawidłowe kodowanie');return Buffer.from(v,'hex').map(x=>x^5).toString('utf8');}return v;}
+function decode(v,b){if(v==='')return '';if(String(b.mix_mode)==='1'){if(!/^(?:[a-f0-9]{2})+$/i.test(v))fail(400,'Nieprawidłowe kodowanie');return Buffer.from(v,'hex').map(x=>x^5).toString('utf8');}return v;}
 function creds(b){return {name:decode(String(b.username||b.user_name||b.account||b.email||''),b).trim(),email:decode(String(b.email||''),b).trim(),password:decode(String(b.password||''),b)};}
 const reg=new Set(['/account/register','/passport/email/register','/passport/user/register']);
 const log=new Set(['/account/login','/passport/user/login','/passport/auth/login','/passport/auth/only_login']);
