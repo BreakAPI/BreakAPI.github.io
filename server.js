@@ -152,6 +152,15 @@ const server=http.createServer(async(req,res)=>{
    return ok(res,{is_eligible:eligible});
   }
 
+  // Legacy Android client: GET email-registered, mix_mode=1 is XOR-5 hexadecimal.
+  if(p==='/aweme/v1/passport/email-registered'){
+   if(method!=='GET')fail(405,'Użyj GET');
+   limit('email-check:'+ip,15,15*60000);
+   const email=decode(String(q.email||''),q).trim();
+   if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))fail(400,'Nieprawidłowy e-mail');
+   return ok(res,{is_registered:!!get('SELECT 1 FROM users WHERE email=?',email)});
+  }
+
   if(reg.has(p)||log.has(p)){
    if(method!=='POST')fail(405,'Użyj POST');
    limit('login:'+ip,25,15*60000);
