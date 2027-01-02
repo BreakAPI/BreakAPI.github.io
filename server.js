@@ -21,6 +21,13 @@ CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, username TEXT UNIQUE COLLA
 CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY,uid TEXT NOT NULL REFERENCES users(id),expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS media(id TEXT PRIMARY KEY,uid TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,file TEXT NOT NULL,cover TEXT,width INTEGER,height INTEGER,duration INTEGER,created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS posts(id TEXT PRIMARY KEY,uid TEXT NOT NULL REFERENCES users(id),media TEXT UNIQUE NOT NULL REFERENCES media(id),description TEXT NOT NULL,music_id TEXT,created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS post_likes(pid TEXT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,uid TEXT NOT NULL REFERENCES users(id),PRIMARY KEY(pid,uid));
+CREATE TABLE IF NOT EXISTS comments(id TEXT PRIMARY KEY,pid TEXT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,uid TEXT NOT NULL REFERENCES users(id),text TEXT NOT NULL,reply TEXT REFERENCES comments(id) ON DELETE CASCADE,created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS comments_post ON comments(pid,created);
+CREATE TABLE IF NOT EXISTS comment_likes(cid TEXT NOT NULL REFERENCES comments(id) ON DELETE CASCADE,uid TEXT NOT NULL REFERENCES users(id),PRIMARY KEY(cid,uid));
+CREATE TABLE IF NOT EXISTS private_posts(pid TEXT PRIMARY KEY REFERENCES posts(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS upload_tickets(hash TEXT PRIMARY KEY,mid TEXT UNIQUE NOT NULL,uid TEXT NOT NULL REFERENCES users(id),expires INTEGER NOT NULL,media TEXT);
+
 `);
 const get=(q,...a)=>db.prepare(q).get(...a), all=(q,...a)=>db.prepare(q).all(...a), sql=(q,...a)=>db.prepare(q).run(...a);
 const uuid=()=>crypto.randomUUID(), id=()=>String(BigInt('0x'+crypto.randomBytes(6).toString('hex'))+100000000000000n);
@@ -66,12 +73,12 @@ async function body(req,max=64*1024){
  fail(415,'Nieobsługiwany format');
 }
 const staticJson=(f)=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'));}catch{return null;}};
-const demoFeed=()=>staticJson('aweme/v1/feed/index.html')?.aweme_list||[];
+const demoFeed=()=>[];
 const resource=(url)=>({uri:url,url_list:[url]});
 const avatar=(u)=>u.avatar?ORIGIN+'/media/'+u.avatar:ORIGIN+'/default-avatar.png';
 function profile(u){
  const a=resource(avatar(u)),count=get('SELECT COUNT(*) AS n FROM posts WHERE uid=?',u.id).n;
- return {uid:u.id,user_id:Number(u.id),user_id_str:u.id,short_id:u.id,unique_id:u.username,handle:u.username,userName:u.username,nickname:u.nickname,nick_name:u.nickname,nickName:u.nickname,name:u.nickname,screen_name:u.nickname,signature:u.bio,bio:u.bio,avatar_url:avatar(u),avatar_thumb:a,avatar_medium:a,avatar_larger:a,avatar_168x168:a,avatar_300x300:a,aweme_count:count,following_count:0,follower_count:0,total_favorited:0,verified:false,is_verified:false};
+ return {uid:u.id,user_id:Number(u.id),user_id_str:u.id,short_id:u.id,unique_id:u.username,handle:u.username,userName:u.username,nickname:u.nickname,nick_name:u.nickname,nickName:u.nickname,name:u.nickname,screen_name:u.nickname,signature:u.bio,bio:u.bio,avatar_url:avatar(u),avatar_thumb:a,avatar_medium:a,avatar_larger:a,avatar_168x168:a,avatar_300x300:a,aweme_count:count,following_count:0,follower_count:0,total_favorited:get('SELECT COUNT(*) n FROM post_likes JOIN posts ON posts.id=post_likes.pid WHERE posts.uid=?',u.id).n,verified:false,is_verified:false};
 }
 async function pwHash(p,salt=crypto.randomBytes(16).toString('hex')){return salt+':'+(await scrypt(p,salt,64)).toString('hex');}
 async function pwCheck(p,saved){const [salt,d]=saved.split(':');const a=Buffer.from((await pwHash(p,salt)).split(':')[1],'hex'),b=Buffer.from(d,'hex');return a.length===b.length&&crypto.timingSafeEqual(a,b);}
@@ -86,18 +93,18 @@ function decode(v,b){if(v==='')return '';if(String(b.mix_mode)==='1'){if(!/^(?:[
 function creds(b){return {name:decode(String(b.username||b.user_name||b.account||b.email||''),b).trim(),email:decode(String(b.email||''),b).trim(),password:decode(String(b.password||''),b)};}
 const reg=new Set(['/account/register','/passport/email/register','/passport/user/register']);
 const log=new Set(['/account/login','/passport/user/login','/passport/auth/login','/passport/auth/only_login']);
-function publicPost(p){
+function publicPost(p,viewer){
  const u=get('SELECT * FROM users WHERE id=?',p.uid), m=get('SELECT * FROM media WHERE id=?',p.media);
  const url=ORIGIN+'/media/'+m.file,cover=resource(ORIGIN+'/media/'+m.cover),play={...resource(url),width:m.width,height:m.height};
  const music=staticJson('aweme/v1/hot/music/index.html')?.music_list?.find(x=>String(x.id_str||x.id)===p.music_id);
- return {aweme_id:p.id,desc:p.description,create_time:Math.floor(p.created/1000),author:profile(u),video:{width:m.width,height:m.height,duration:m.duration,ratio:'480p',play_addr:play,play_addr_lowbr:play,download_addr:play,play_addr_h264:play,cover,origin_cover:cover,dynamic_cover:cover,has_watermark:false},music:music||{id:0,id_str:'0',title:'Oryginalny dźwięk',author:u.nickname},statistics:{aweme_id:p.id,play_count:0,digg_count:0,comment_count:0,share_count:0},status:{aweme_id:p.id,is_delete:false,is_private:false},comment_status:0,allow_comment:true,user_digged:0};
+ return {aweme_id:p.id,desc:p.description,create_time:Math.floor(p.created/1000),author:profile(u),video:{width:m.width,height:m.height,duration:m.duration,ratio:'480p',play_addr:play,play_addr_lowbr:play,download_addr:play,play_addr_h264:play,cover,origin_cover:cover,dynamic_cover:cover,has_watermark:false},music:music||{id:0,id_str:'0',title:'Oryginalny dźwięk',author:u.nickname},statistics:{aweme_id:p.id,play_count:0,digg_count:get('SELECT COUNT(*) n FROM post_likes WHERE pid=?',p.id).n,comment_count:get('SELECT COUNT(*) n FROM comments WHERE pid=?',p.id).n,share_count:0},status:{aweme_id:p.id,is_delete:false,is_private:!visiblePost(p,null)},comment_status:0,allow_comment:true,user_digged:Number(!!get('SELECT 1 FROM post_likes WHERE pid=? AND uid=?',p.id,viewer||''))};
 }
 function writeMedia(u,kind,filename,cover,w,h,d){
  const mid=id();sql('INSERT INTO media VALUES(?,?,?,?,?,?,?,?,?)',mid,u.id,kind,filename,cover,w,h,d,now());return mid;
 }
 let pendingMedia=0;
 async function upload(b,u,kind){
- const file=b.file||b.image||b.video||b.data;if(!file||typeof file.arrayBuffer!=='function')fail(400,'Prześlij plik w polu file');
+ const file=b.file||b.image||b.video||b.data||Object.values(b).find(v=>v&&typeof v.arrayBuffer==='function');if(!file||typeof file.arrayBuffer!=='function')fail(400,'Prześlij plik w polu file');
  if(file.size===0||file.size>(kind==='avatar'?8:50)*1024*1024)fail(413,'Za duży plik');
  if(pendingMedia>=1)fail(429,'Serwer przetwarza inny plik');
  const mediaBytes=fs.readdirSync(MEDIA).reduce((total,f)=>total+fs.statSync(path.join(MEDIA,f)).size,0);
@@ -128,12 +135,80 @@ async function upload(b,u,kind){
  }catch(e){for(const f of [out,path.join(MEDIA,cover)])fs.rmSync(f,{force:true});if(e.status)throw e;fail(400,'Nie można przetworzyć tego pliku');}finally{fs.rmSync(tmp,{force:true});pendingMedia--;}
 }
 function publish(u,b){
- const mid=String(b.media_id||b.video_id||b.videoId||'');
+ const material=String(b.material_id||''),mid=String(b.media_id||b.video_id||b.videoId||get('SELECT media FROM upload_tickets WHERE mid=? AND uid=?',material,u.id)?.media||'');
  if(!get('SELECT id FROM media WHERE id=? AND uid=? AND kind=?',mid,u.id,'video'))fail(404,'Nie znaleziono przesłanego filmu');
- if(get('SELECT id FROM posts WHERE media=?',mid))fail(409,'Film został już opublikowany');
+ const existing=get('SELECT * FROM posts WHERE media=?',mid);if(existing)return publicPost(existing,u.id);
  const pid=id();sql('INSERT INTO posts VALUES(?,?,?,?,?,?)',pid,u.id,mid,clean(b.desc||b.description||b.text,500),clean(b.music_id,60)||null,now());
- return publicPost(get('SELECT * FROM posts WHERE id=?',pid));
+ if(String(b.is_private||'0')!=='0')sql('INSERT INTO private_posts VALUES(?)',pid);
+ return publicPost(get('SELECT * FROM posts WHERE id=?',pid),u.id);
 }
+function postId(b){return String(b.aweme_id||b.item_id||b.group_id||'');}
+function mustPost(pid,viewer){const p=get('SELECT * FROM posts WHERE id=?',pid);if(!p||(!visiblePost(p,viewer)))fail(404,'Nie znaleziono filmu');return p;}
+function visiblePost(p,viewer){return !get('SELECT 1 FROM private_posts WHERE pid=?',p.id)||p.uid===viewer;}
+function pageParams(q){return {cursor:Math.min(1000000,Math.max(0,Number.parseInt(q.cursor)||0)),count:Math.min(50,Math.max(1,Number.parseInt(q.count)||20))};}
+function postList(posts,q,viewer){const {cursor,count}=pageParams(q),list=posts.filter(p=>visiblePost(p,viewer));return {aweme_list:list.slice(cursor,cursor+count).map(p=>publicPost(p,viewer)),has_more:Number(cursor+count<list.length),min_cursor:cursor,max_cursor:cursor+count,cursor:cursor+count};}
+function commentView(c,viewer){return {cid:c.id,aweme_id:c.pid,text:c.text,create_time:Math.floor(c.created/1000),user:profile(get('SELECT * FROM users WHERE id=?',c.uid)),status:1,digg_count:get('SELECT COUNT(*) n FROM comment_likes WHERE cid=?',c.id).n,user_digged:Number(!!get('SELECT 1 FROM comment_likes WHERE cid=? AND uid=?',c.id,viewer||'')),reply_id:c.reply||'0',reply_comment:[],text_extra:[]};}
+function setLike(table,column,key,uid,kind){if(!['0','1'].includes(String(kind)))fail(400,'Nieprawidłowa reakcja');if(String(kind)==='1')sql('INSERT OR IGNORE INTO '+table+'('+column+',uid) VALUES(?,?)',key,uid);else sql('DELETE FROM '+table+' WHERE '+column+'=? AND uid=?',key,uid);}
+async function social(req,res,p,q,method,ip){
+ const viewer=auth(req,false).u;
+ if(['/2/auth/logout','/2/user/logout','/account/logout','/passport/user/logout','/passport/logout'].includes(p)){
+  if(!['GET','POST'].includes(method))fail(405,'Użyj POST');
+  if(req.headers['sec-fetch-site']==='cross-site')fail(403,'Nieprawidłowe źródło żądania');
+  const {token}=auth(req,false);if(token)sql('DELETE FROM sessions WHERE hash=?',hash(token));
+  for(const [name,value] of Object.entries(sessionHeaders('',0)))res.setHeader(name,value);
+  ok(res,{message:'success',error_code:0,data:{error_code:0}});return true;
+ }
+ if(p==='/private_message/account/logout_notify'){
+  ok(res,{message:'success'});return true;
+ }
+ if(['/aweme/v1/commit/item/digg','/aweme/v1/aweme/digg','/aweme/v1/aweme/like'].includes(p)){
+  if(!['POST','GET'].includes(method))fail(405,'Użyj POST');if(req.headers['sec-fetch-site']==='cross-site')fail(403,'Nieprawidłowe źródło żądania');const {u}=auth(req);limit('like:'+u.id,150,60000);
+  const b={...q,...(method==='POST'?await body(req):{})},pid=postId(b);mustPost(pid,u.id);const kind=b.type??b.digg_type??b.like_type;
+  setLike('post_likes','pid',pid,u.id,kind);ok(res,{user_digged:Number(kind),digg_count:get('SELECT COUNT(*) n FROM post_likes WHERE pid=?',pid).n});return true;
+ }
+ if(['/aweme/v1/aweme/favorite','/aweme/v1/aweme/listcollection'].includes(p)&&method==='GET'){
+  const uid=String(q.user_id||q.uid||viewer?.id||'');if(!viewer||uid!==viewer.id){ok(res,postList([],q,viewer?.id));return true;}
+  const posts=all('SELECT posts.* FROM posts JOIN post_likes ON posts.id=post_likes.pid WHERE post_likes.uid=? ORDER BY posts.created DESC LIMIT 1000',uid);
+  ok(res,postList(posts,q,uid));return true;
+ }
+ if(p==='/aweme/v1/comment/list'||p==='/aweme/v1/comment/story/replylist'){
+  if(method!=='GET')fail(405,'Użyj GET');let pid=postId(q),reply=String(q.comment_id||'');if(reply)pid=get('SELECT pid FROM comments WHERE id=?',reply)?.pid||'';
+  mustPost(pid,viewer?.id);const {cursor,count}=pageParams(q),rows=reply?all('SELECT * FROM comments WHERE pid=? AND reply=? ORDER BY created ASC LIMIT ? OFFSET ?',pid,reply,count+1,cursor):all('SELECT * FROM comments WHERE pid=? ORDER BY created DESC LIMIT ? OFFSET ?',pid,count+1,cursor);
+  ok(res,{comments:rows.slice(0,count).map(c=>commentView(c,viewer?.id)),total:get('SELECT COUNT(*) n FROM comments WHERE pid=?',pid).n,cursor:cursor+Math.min(count,rows.length),has_more:Number(rows.length>count)});return true;
+ }
+ if(p==='/aweme/v1/comment/publish'){
+  if(method!=='POST')fail(405,'Użyj POST');const {u}=auth(req);limit('comment:'+u.id,20,60000);
+  const b={...q,...await body(req)},pid=postId(b),content=clean(b.text,500),reply=String(b.reply_id||'0');mustPost(pid,u.id);
+  if(!content)fail(400,'Komentarz nie może być pusty');if(reply!=='0'&&!get('SELECT 1 FROM comments WHERE id=? AND pid=?',reply,pid))fail(404,'Nie znaleziono komentarza');
+  if(String(b.is_self_see||'0')==='1')fail(400,'Komentarze prywatne nie są obsługiwane');
+  const cid=id();sql('INSERT INTO comments VALUES(?,?,?,?,?,?)',cid,pid,u.id,content,reply==='0'?null:reply,now());
+  ok(res,{comment:commentView(get('SELECT * FROM comments WHERE id=?',cid),u.id)});return true;
+ }
+ if(p==='/aweme/v1/comment/delete'||p==='/aweme/v1/comment/digg'){
+  if(!['POST','GET'].includes(method))fail(405,'Użyj POST');if(req.headers['sec-fetch-site']==='cross-site')fail(403,'Nieprawidłowe źródło żądania');const {u}=auth(req);limit('comment-action:'+u.id,100,60000);
+  const b={...q,...(method==='POST'?await body(req):{})},cid=String(b.cid||''),c=get('SELECT * FROM comments WHERE id=?',cid);if(!c)fail(404,'Nie znaleziono komentarza');const post=mustPost(c.pid,u.id);
+  if(p.endsWith('/delete')){if(c.uid!==u.id&&post.uid!==u.id)fail(403,'Brak uprawnień');sql('DELETE FROM comments WHERE id=?',cid);ok(res);return true;}
+  const kind=b.digg_type??b.type;setLike('comment_likes','cid',cid,u.id,kind);ok(res,{user_digged:Number(kind),digg_count:get('SELECT COUNT(*) n FROM comment_likes WHERE cid=?',cid).n});return true;
+ }
+ if(p==='/aweme/v1/create/video'&&method==='GET'){
+  const {u}=auth(req);limit('upload-ticket:'+u.id,12,3600000);
+  sql('DELETE FROM upload_tickets WHERE expires<?',now());
+  const mid=id(),ticket=crypto.randomBytes(32).toString('hex'),link=ORIGIN+'/upload/'+ticket;
+  sql('INSERT INTO upload_tickets VALUES(?,?,?,?,?)',hash(ticket),mid,u.id,now()+15*60000,null);
+  ok(res,{material_id:mid,upload_url:link,url_list:[{url:link,ip:'',timeout:120}],video_id:mid});return true;
+ }
+ if(/^\/upload\/[a-f0-9]{64}$/.test(p)){
+  if(!['POST','PUT'].includes(method))fail(405,'Użyj POST');const ticket=get('SELECT * FROM upload_tickets WHERE hash=? AND expires>?',hash(p.slice(8)),now());if(!ticket)fail(404,'Wygasły link przesyłania');
+  if(viewer&&viewer.id!==ticket.uid)fail(403,'Brak uprawnień');
+  if(ticket.media){ok(res,{material_id:ticket.mid,video_id:ticket.media,uri:ticket.media,message:'success'});return true;}
+  const u=get('SELECT * FROM users WHERE id=?',ticket.uid);if(!u)fail(404,'Nie znaleziono konta');
+  limit('upload:'+u.id,12,3600000);const b=await body(req,51*1024*1024),m=await upload(b,u,'video');
+  sql('UPDATE upload_tickets SET media=? WHERE hash=?',m.mid,ticket.hash);
+  ok(res,{material_id:ticket.mid,video_id:m.mid,uri:m.mid,message:'success',data:{video_id:m.mid}});return true;
+ }
+ return false;
+}
+
 function stream(req,res,f){
  const type={'.mp4':'video/mp4','.mp3':'audio/mpeg','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.json':'application/json; charset=utf-8','.html':'application/json; charset=utf-8'}[path.extname(f)];
  if(!type||!fs.existsSync(f)||!fs.statSync(f).isFile())fail(404,'Nie znaleziono');
@@ -182,7 +257,7 @@ const server=http.createServer(async(req,res)=>{
   const ip=req.socket.remoteAddress;
   if(!['GET','HEAD'].includes(method)&&req.headers.origin&&req.headers.origin!==ORIGIN)fail(403,'Nieprawidłowe źródło żądania');
   if(p==='/signup'&&method==='GET')return signupPage(req,res);
-  if(p==='/health')return ok(res,{database:'ok',session_protocol:'legacy-cookie-v2'});
+  if(p==='/health')return ok(res,{database:'ok',session_protocol:'legacy-cookie-v2',social_protocol:'social-v1'});
   if(p==='/aweme/v1/user'||p==='/passport/user/login'){
    res.once('finish',()=>console.info('Session diagnostic',method,p,res.statusCode,'cookie='+Boolean(req.headers.cookie),'ssCookie='+Boolean(req.headers['x-ss-cookie']),'authHeader='+Boolean(req.headers.authorization||req.headers['x-tt-token']||req.headers.token)));
   }
@@ -225,6 +300,7 @@ const server=http.createServer(async(req,res)=>{
    if(!u||!valid)fail(401,'Nieprawidłowy login lub hasło');
    return loginResponse(res,u,false);
   }
+  if(await social(req,res,p,q,method,ip))return;
   if(['/account/logout','/passport/user/logout','/passport/logout'].includes(p)){
    if(method!=='POST')fail(405,'Użyj POST');
    const {token}=auth(req);sql('DELETE FROM sessions WHERE hash=?',hash(token));
@@ -265,7 +341,7 @@ const server=http.createServer(async(req,res)=>{
   }
   if(['/account/publish','/aweme/v1/create/aweme'].includes(p)){
    if(method!=='POST')fail(405,'Użyj POST');
-   const {u}=auth(req),post=publish(u,await body(req));return ok(res,{aweme:post,aweme_id:post.aweme_id,data:post});
+   const {u}=auth(req),post=publish(u,{...q,...await body(req)});return ok(res,{aweme:post,aweme_id:post.aweme_id,data:post});
   }
   if(['/account/delete','/aweme/v1/aweme/delete'].includes(p)){
    if(method!=='POST'&&method!=='DELETE')fail(405,'Użyj POST');
@@ -279,11 +355,11 @@ const server=http.createServer(async(req,res)=>{
    let posts=uid?all('SELECT * FROM posts WHERE uid=? ORDER BY created DESC LIMIT 100',String(uid)):all('SELECT * FROM posts ORDER BY created DESC LIMIT 100');
    let demos=demoFeed();if(uid)demos=demos.filter(a=>a.author?.uid===uid);
    if(p.endsWith('/post')&&!uid)fail(401,'Zaloguj się');
-   const merged=[...posts.map(publicPost),...demos],cursor=Math.max(0,Number(q.cursor||0)||0),count=Math.min(50,Math.max(1,Number(q.count||20)||20));
+   const merged=[...posts.filter(p=>visiblePost(p,auth(req,false).u?.id)).map(p=>publicPost(p,auth(req,false).u?.id)),...demos],cursor=Math.max(0,Number(q.cursor||0)||0),count=Math.min(50,Math.max(1,Number(q.count||20)||20));
    return ok(res,{aweme_list:merged.slice(cursor,cursor+count),has_more:Number(cursor+count<merged.length),min_cursor:cursor,max_cursor:cursor+count,cursor:cursor+count});
   }
   if(p==='/aweme/v1/aweme/detail'){
-   const pid=String(q.aweme_id||q.item_id||''),post=get('SELECT * FROM posts WHERE id=?',pid),a=post?publicPost(post):demoFeed().find(x=>x.aweme_id===pid);
+   const pid=String(q.aweme_id||q.item_id||''),post=get('SELECT * FROM posts WHERE id=?',pid),a=post&&visiblePost(post,auth(req,false).u?.id)?publicPost(post,auth(req,false).u?.id):null;
    if(!a)fail(404,'Nie znaleziono filmu');return ok(res,{aweme_detail:a});
   }
   if(p==='/aweme/v1/music/list'||p==='/aweme/v1/music/search'){
@@ -296,16 +372,16 @@ const server=http.createServer(async(req,res)=>{
   if(['/aweme/v1/general/search','/aweme/v1/discover/search','/aweme/v1/search/item'].includes(p)){
    const term=clean(q.keyword||q.query||q.search_key,100).toLowerCase();
    const users=all('SELECT * FROM users WHERE instr(lower(username),?)>0 OR instr(lower(nickname),?)>0 LIMIT 50',term,term).map(profile);
-   const posts=all('SELECT * FROM posts WHERE instr(lower(description),?)>0 ORDER BY created DESC LIMIT 50',term).map(publicPost);
+   const posts=all('SELECT * FROM posts WHERE instr(lower(description),?)>0 ORDER BY created DESC LIMIT 50',term).filter(p=>visiblePost(p,auth(req,false).u?.id)).map(p=>publicPost(p,auth(req,false).u?.id));
    const orig=staticJson(p.slice(1)+'/index.html')||{};
-   return ok(res,{...orig,user_list:[...users,...(orig.user_list||[])],aweme_list:[...posts,...(orig.aweme_list||[])],has_more:0});
+   return ok(res,{...orig,user_list:[...users,...(orig.user_list||[])],aweme_list:posts,has_more:0});
   }
   if(p.startsWith('/media/')){
    if(!['GET','HEAD'].includes(method))fail(405,'Użyj GET');
    const name=p.slice(7);if(!/^[a-f0-9-]+(?:-cover)?\.(?:jpg|mp4)$/.test(name))fail(404,'Nie znaleziono');
    const m=get('SELECT * FROM media WHERE file=? OR cover=?',name,name);
    if(!m)fail(404,'Nie znaleziono');
-   if(m.kind==='video'&&!get('SELECT id FROM posts WHERE media=?',m.id)&&auth(req,false).u?.id!==m.uid)fail(404,'Nie znaleziono');
+   if(m.kind==='video'&&(!get('SELECT id FROM posts WHERE media=?',m.id)||get('SELECT 1 FROM private_posts JOIN posts ON posts.id=private_posts.pid WHERE posts.media=?',m.id))&&auth(req,false).u?.id!==m.uid)fail(404,'Nie znaleziono');
    return stream(req,res,path.join(MEDIA,name));
   }
   if(!['GET','HEAD'].includes(method))fail(404,'Nieobsługiwany endpoint');
