@@ -1,0 +1,544 @@
+[
+  {
+    "id": 10002,
+    "id_str": "10002",
+    "title": "Let Me Love You (feat. Justin Bieber)",
+    "author": "DJ Snake",
+    "album": "Encore",
+    "duration": 205,
+    "status": 1,
+    "is_original": false,
+    "author_deleted": false,
+    "user_count": 0,
+    "collect_stat": 0,
+    "play_url": {
+      "uri": "https://breakapi.github.io/music/audio/let-me-love-you.mp3",
+      "url_list": [
+        "https://breakapi.github.io/music/audio/let-me-love-you.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "https://breakapi.github.io/music/covers/let-me-love-you.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/let-me-love-you.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "https://breakapi.github.io/music/covers/let-me-love-you.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/let-me-love-you.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "https://breakapi.github.io/music/covers/let-me-love-you.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/let-me-love-you.jpg"
+      ]
+    },
+    "cover_hd": {
+      "uri": "https://breakapi.github.io/music/covers/let-me-love-you.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/let-me-love-you.jpg"
+      ]
+    },
+    "collection_id": 1,
+    "duration_ms": 205427,
+    "is_demo": false
+  },
+  {
+    "id": 10003,
+    "id_str": "10003",
+    "title": "New Rules",
+    "author": "Dua Lipa",
+    "album": "Dua Lipa",
+    "duration": 212,
+    "status": 1,
+    "is_original": false,
+    "author_deleted": false,
+    "user_count": 0,
+    "collect_stat": 0,
+    "play_url": {
+      "uri": "https://breakapi.github.io/music/audio/new-rules.mp3",
+      "url_list": [
+        "https://breakapi.github.io/music/audio/new-rules.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "https://breakapi.github.io/music/covers/new-rules.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/new-rules.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "https://breakapi.github.io/music/covers/new-rules.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/new-rules.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "https://breakapi.github.io/music/covers/new-rules.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/new-rules.jpg"
+      ]
+    },
+    "cover_hd": {
+      "uri": "https://breakapi.github.io/music/covers/new-rules.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/new-rules.jpg"
+      ]
+    },
+    "collection_id": 1,
+    "duration_ms": 212062,
+    "is_demo": false
+  },
+  {
+    "id": 10004,
+    "id_str": "10004",
+    "title": "What Do You Mean?",
+    "author": "Justin Bieber",
+    "album": "Purpose",
+    "duration": 206,
+    "status": 1,
+    "is_original": false,
+    "author_deleted": false,
+    "user_count": 0,
+    "collect_stat": 0,
+    "play_url": {
+      "uri": "https://breakapi.github.io/music/audio/what-do-you-mean.mp3",
+      "url_list": [
+        "https://breakapi.github.io/music/audio/what-do-you-mean.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "https://breakapi.github.io/music/covers/what-do-you-mean.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/what-do-you-mean.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "https://breakapi.github.io/music/covers/what-do-you-mean.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/what-do-you-mean.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "https://breakapi.github.io/music/covers/what-do-you-mean.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/what-do-you-mean.jpg"
+      ]
+    },
+    "cover_hd": {
+      "uri": "https://breakapi.github.io/music/covers/what-do-you-mean.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/what-do-you-mean.jpg"
+      ]
+    },
+    "collection_id": 1,
+    "duration_ms": 206002,
+    "is_demo": false
+  },
+  {
+    "id": 10005,
+    "id_str": "10005",
+    "title": "Hello",
+    "author": "Martin Solveig, Dragonette",
+    "album": "Smash",
+    "duration": 282,
+    "status": 1,
+    "is_original": false,
+    "author_deleted": false,
+    "user_count": 0,
+    "collect_stat": 0,
+    "play_url": {
+      "uri": "https://breakapi.github.io/music/audio/hello.mp3",
+      "url_list": [
+        "https://breakapi.github.io/music/audio/hello.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "https://breakapi.github.io/music/covers/hello.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/hello.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "https://breakapi.github.io/music/covers/hello.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/hello.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "https://breakapi.github.io/music/covers/hello.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/hello.jpg"
+      ]
+    },
+    "cover_hd": {
+      "uri": "https://breakapi.github.io/music/covers/hello.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/hello.jpg"
+      ]
+    },
+    "collection_id": 1,
+    "duration_ms": 281809,
+    "is_demo": false
+  },
+  {
+    "id": 10006,
+    "id_str": "10006",
+    "title": "Sorry",
+    "author": "Justin Bieber",
+    "album": "Purpose",
+    "duration": 201,
+    "status": 1,
+    "is_original": false,
+    "author_deleted": false,
+    "user_count": 0,
+    "collect_stat": 0,
+    "play_url": {
+      "uri": "https://breakapi.github.io/music/audio/sorry.mp3",
+      "url_list": [
+        "https://breakapi.github.io/music/audio/sorry.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "https://breakapi.github.io/music/covers/sorry.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/sorry.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "https://breakapi.github.io/music/covers/sorry.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/sorry.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "https://breakapi.github.io/music/covers/sorry.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/sorry.jpg"
+      ]
+    },
+    "cover_hd": {
+      "uri": "https://breakapi.github.io/music/covers/sorry.jpg",
+      "url_list": [
+        "https://breakapi.github.io/music/covers/sorry.jpg"
+      ]
+    },
+    "collection_id": 1,
+    "duration_ms": 201117,
+    "is_demo": false
+  },
+  {
+    "id": 10001,
+    "id_str": "10001",
+    "title": "Moja Piosenka 1",
+    "author": "BreakAPI",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "https://breakapi.github.io/piosenka1.mp3",
+      "url_list": [
+        "https://breakapi.github.io/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "https://breakapi.github.io/backgroundbutton.jpg",
+      "url_list": [
+        "https://breakapi.github.io/backgroundbutton.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "https://breakapi.github.io/backgroundbutton.jpg",
+      "url_list": [
+        "https://breakapi.github.io/backgroundbutton.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "https://breakapi.github.io/backgroundbutton.jpg",
+      "url_list": [
+        "https://breakapi.github.io/backgroundbutton.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 1,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": 20002,
+    "id_str": "20002",
+    "title": "Hip-Hop",
+    "author": "Najlepszy Hip-Hop i rap",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/playlist_hiphop.jpg",
+      "url_list": [
+        "/covers/playlist_hiphop.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/playlist_hiphop.jpg",
+      "url_list": [
+        "/covers/playlist_hiphop.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/playlist_hiphop.jpg",
+      "url_list": [
+        "/covers/playlist_hiphop.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 2,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": 20003,
+    "id_str": "20003",
+    "title": "Rock",
+    "author": "Klasyczny i nowoczesny Rock",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/playlist_rock.jpg",
+      "url_list": [
+        "/covers/playlist_rock.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/playlist_rock.jpg",
+      "url_list": [
+        "/covers/playlist_rock.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/playlist_rock.jpg",
+      "url_list": [
+        "/covers/playlist_rock.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 3,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": 20004,
+    "id_str": "20004",
+    "title": "Klassik",
+    "author": "Muzyka klasyczna i spokojna",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/playlist_klassik.jpg",
+      "url_list": [
+        "/covers/playlist_klassik.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/playlist_klassik.jpg",
+      "url_list": [
+        "/covers/playlist_klassik.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/playlist_klassik.jpg",
+      "url_list": [
+        "/covers/playlist_klassik.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 4,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": 20005,
+    "id_str": "20005",
+    "title": "Techno",
+    "author": "Mocne brzmienia Techno",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/playlist_techno.jpg",
+      "url_list": [
+        "/covers/playlist_techno.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/playlist_techno.jpg",
+      "url_list": [
+        "/covers/playlist_techno.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/playlist_techno.jpg",
+      "url_list": [
+        "/covers/playlist_techno.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 5,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": 20006,
+    "id_str": "20006",
+    "title": "R&B",
+    "author": "Klimatyczne R&B i soul",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/playlist_rb.jpg",
+      "url_list": [
+        "/covers/playlist_rb.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/playlist_rb.jpg",
+      "url_list": [
+        "/covers/playlist_rb.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/playlist_rb.jpg",
+      "url_list": [
+        "/covers/playlist_rb.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 6,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": 20007,
+    "id_str": "20007",
+    "title": "Jazz",
+    "author": "Jazz i instrumentalne brzmienia",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/playlist_jazz.jpg",
+      "url_list": [
+        "/covers/playlist_jazz.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/playlist_jazz.jpg",
+      "url_list": [
+        "/covers/playlist_jazz.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/playlist_jazz.jpg",
+      "url_list": [
+        "/covers/playlist_jazz.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": 7,
+    "is_demo": true,
+    "duration_ms": 8112
+  },
+  {
+    "id": "7000000000000000001",
+    "id_str": "7000000000000000001",
+    "title": "Musically TheBest sound 1",
+    "author": "rikoly",
+    "album": "Moja Muzyka",
+    "duration": 8,
+    "is_original": false,
+    "status": 1,
+    "play_url": {
+      "uri": "piosenka1.mp3",
+      "url_list": [
+        "/piosenka1.mp3"
+      ]
+    },
+    "cover_thumb": {
+      "uri": "covers/cover_chill.jpg",
+      "url_list": [
+        "/covers/cover_chill.jpg"
+      ]
+    },
+    "cover_medium": {
+      "uri": "covers/cover_chill.jpg",
+      "url_list": [
+        "/covers/cover_chill.jpg"
+      ]
+    },
+    "cover_large": {
+      "uri": "covers/cover_chill.jpg",
+      "url_list": [
+        "/covers/cover_chill.jpg"
+      ]
+    },
+    "user_count": 0,
+    "collect_stat": 0,
+    "collection_id": "popular",
+    "is_demo": true,
+    "duration_ms": 8112
+  }
+]
